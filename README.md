@@ -29,7 +29,55 @@ STEP-4: Multiply the two matrices to obtain the cipher text of length three.
 STEP-5: Combine all these groups to get the complete cipher text.
 
 ## PROGRAM 
+***
+#include <stdio.h> #include <string.h> #include <ctype.h>
+
+int main() { char text[100]; int key[3][3], i, j, k; int a[3], result[3];
+
+printf("Enter Plain Text: ");
+scanf("%99s", text);
+
+printf("Enter 3x3 Key Matrix:\n");
+
+for(i = 0; i < 3; i++)
+    for(j = 0; j < 3; j++)
+        scanf("%d", &key[i][j]);
+
+int len = strlen(text);
+
+while(len % 3 != 0)
+    text[len++] = 'X';
+
+text[len] = '\0';
+
+printf("Cipher Text: ");
+
+for(i = 0; i < len; i += 3)
+{
+    for(j = 0; j < 3; j++)
+        a[j] = toupper(text[i + j]) - 'A';
+
+    for(j = 0; j < 3; j++)
+    {
+        result[j] = 0;
+
+        for(k = 0; k < 3; k++)
+            result[j] += key[j][k] * a[k];
+
+        result[j] %= 26;
+    }
+
+    for(j = 0; j < 3; j++)
+        printf("%c", result[j] + 'A');
+}
+
+return 0;
+}
+***
 
 ## OUTPUT
+<img width="241" height="218" alt="Screenshot 2026-12-09 090850" src="https://github.com/user-attachments/assets/cadac06f-bd1e-47c7-8388-821227b0761e" />
+
 
 ## RESULT
+The program is executed successfully.
